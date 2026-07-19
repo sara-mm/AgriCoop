@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+<data name="Home" xml:space="preserve"><value>Home</value></data>
+<data name="Store" xml:space="preserve"><value>Store</value></data>
+<data name="MyAccount" xml:space="preserve"><value>My Account</value></data>
+<data name="MyInformation" xml:space="preserve"><value>My Information</value></data>
+<data name="MyFarm" xml:space="preserve"><value>My Farm</value></data>
+<data name="MyRequests" xml:space="preserve"><value>My Requests</value></data>
+<data name="Login" xml:space="preserve"><value>Login</value></data>
+<data name="Logout" xml:space="preserve"><value>Logout</value></data>
+<data name="Copyright" xml:space="preserve"><value>Copyright</value></data>
+<data name="HeroTitle" xml:space="preserve"><value>Agricultural Cooperative Society</value></data>
+<data name="HeroDescription" xml:space="preserve"><value>We support farmers by providing agricultural services, facilitating access to products, and promoting sustainable agricultural development.</value></data>
+<data name="LearnMore" xml:space="preserve"><value>Learn More</value></data>
+<data name="ReadMore" xml:space="preserve"><value>Read More</value></data>
+
+<data name="AboutAssociation" xml:space="preserve"><value>About the Association</value></data>
+
+<data name="WhoWeAre" xml:space="preserve"><value>Who We Are</value></data>
+<data name="WhoWeAreDescription" xml:space="preserve"><value>The Agricultural Cooperative Society seeks to support farmers and promote agricultural development by providing services and initiatives that contribute to the advancement of the agricultural sector.</value></data>
+
+<data name="OurVision" xml:space="preserve"><value>Our Vision</value></data>
+<data name="OurVisionDescription" xml:space="preserve"><value>To be a leading cooperative in supporting the agricultural sector by providing innovative services, strengthening collaboration among farmers, and leveraging digital solutions to advance agricultural practices.</value></data>
+
+<data name="OurMission" xml:space="preserve"><value>Our Mission</value></data>
+<data name="OurMissionDescription" xml:space="preserve"><value>To provide high-quality agricultural services, facilitate communication with farmers, spread knowledge, and support initiatives that improve productivity and achieve sustainability.</value></data>
+
+<data name="OurGoals" xml:space="preserve"><value>Our Goals</value></data>
+<data name="OurGoalsDescription" xml:space="preserve"><value>Our goal is to strengthen communication between the cooperative and farmers, provide farmers with agricultural information and guidance, and contribute to the development of the agricultural sector while serving the community.</value></data>
+
+<data name="SuccessPartners" xml:space="preserve"><value>Success Partners</value></data>
+</root>

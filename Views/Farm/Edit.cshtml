@@ -1,0 +1,162 @@
+@model AgriCoop.Models.Farm
+@{
+    ViewData["Title"] = "بيانات المزرعة";
+}
+<section class="farm-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="card farm-card">
+
+                    <div class="farm-header bg-dark text-center">
+
+                        <i class="bi bi-tree-fill"></i>
+
+                        <h2 class="fw-bold mt-3">
+                            بيانات المزرعة
+                        </h2>
+
+                        <p class="text-white-50 mb-0">
+                            يمكنك تحديث بيانات مزرعتك أو حذفها
+                        </p>
+
+                    </div>
+
+                    <div class="card-body p-5">
+
+                        <form asp-action="Edit" asp-controller="Farm" method="post">
+                            <input asp-for="Id" type="hidden" />
+
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                            <div class="mb-3">
+                                <label asp-for="FarmName" class="form-label">اسم المزرعة</label>
+                                <input asp-for="FarmName" class="form-control">
+                                <span asp-validation-for="FarmName" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Region" class="form-label">المنطقة</label>
+                                <select asp-for="Region" class="form-select">
+                                    <option value="" selected disabled>اختر المنطقة</option>
+                                    <option>الرياض</option>
+                                    <option>مكة المكرمة</option>
+                                    <option>المدينة المنورة</option>
+                                    <option>المنطقة الشرقية</option>
+                                    <option>القصيم</option>
+                                    <option>عسير</option>
+                                    <option>تبوك</option>
+                                    <option>حائل</option>
+                                    <option>جازان</option>
+                                    <option>نجران</option>
+                                    <option>الباحة</option>
+                                    <option>الجوف</option>
+                                    <option>الحدود الشمالية</option>
+                                </select>
+                                <span asp-validation-for="Region" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Location" class="form-label">المدينة / المحافظة</label>
+                                <input asp-for="Location" class="form-control">
+                                <span asp-validation-for="Location" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Area" class="form-label">مساحة المزرعة (م²)</label>
+                                <input asp-for="Area" class="form-control">
+                                <span asp-validation-for="Area" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="CropType" class="form-label">النشاط الزراعي الرئيسي</label>
+                                <select asp-for="CropType" class="form-select">
+                                    <option value="" selected disabled>اختر النشاط</option>
+                                    <option>زراعة الخضروات</option>
+                                    <option>زراعة الفواكه</option>
+                                    <option>زراعة النخيل</option>
+                                    <option>الحبوب</option>
+                                    <option>الإنتاج الحيواني</option>
+                                    <option>تربية الدواجن</option>
+                                    <option>تربية النحل</option>
+                                    <option>أخرى</option>
+                                </select>
+                                <span asp-validation-for="CropType" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="IrrigationMethod" class="form-label">طريقة الري</label>
+                                <select asp-for="IrrigationMethod" class="form-select">
+                                    <option value="" selected disabled>اختر طريقة الري</option>
+                                    <option>تنقيط</option>
+                                    <option>رش</option>
+                                    <option>غمر</option>
+                                    <option>أخرى</option>
+                                </select>
+                                <span asp-validation-for="IrrigationMethod" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="MainCrops" class="form-label">أهم المحاصيل</label>
+                                <textarea asp-for="MainCrops" class="form-control" rows="3"
+                                          placeholder="مثال: تمر، طماطم، خيار..."></textarea>
+                                <span asp-validation-for="MainCrops" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="GoogleMapsLink" class="form-label">موقع المزرعة</label>
+                                <input asp-for="GoogleMapsLink" class="form-control"
+                                       placeholder="رابط Google Maps (اختياري)">
+                                <span asp-validation-for="GoogleMapsLink" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="Description" class="form-label">ملاحظات</label>
+                                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+
+                            <div class="d-grid gap-1 pt-4">
+                                <button type="submit" class="btn btn-dark btn-lg btn-save">
+                                    حفظ التعديلات
+                                </button>
+                            </div>
+
+                        </form>
+
+                        <form asp-action="Delete" asp-controller="Farm" method="post">
+
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger btn-lg w-100 mt-3">
+                                حذف المزرعة
+                            </button>
+
+                        </form>
+
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-light btn-lg w-100 mt-3">
+                            العودة للصفحة الرئيسية
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

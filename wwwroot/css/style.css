@@ -1,0 +1,40 @@
+:root {
+    --main-font: "Zain", sans-serif;
+}
+
+body {
+    font-family: var(--main-font);
+}
+
+.login-header, .register-header, .farm-header i {
+            font-size: 3rem;
+        }
+
+.login-header, .register-header, .farm-header {
+            color: white;
+            border-radius: 18px 18px 0 0;
+            padding: 30px;
+        }
+
+.login-card, .register-card, .booking-card, .farm-card {
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.08);
+        }
+.login-section, .register-section, .farm-section{
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 40px 0;
+        }
+.form-control {
+            height: 50px;
+            border-radius: 10px;
+        }
+        .service-section {
+            padding: 60px 0;
+        }
+
+        .service-image {
+            border-radius: 15px;
+        }

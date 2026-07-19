@@ -1,0 +1,135 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+@{
+    var isRTL = CultureInfo.CurrentCulture.TextInfo.IsRightToLeft;
+    var htmlLang = CultureInfo.CurrentCulture.Name;
+}
+
+<!DOCTYPE html>
+<html lang="@htmlLang" dir="@(isRTL ? "rtl" : "ltr")">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AgriCoop</title>
+    <script type="importmap"></script>
+    @if (isRTL)
+    {
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.rtl.min.css"
+              integrity="sha384-gXt9imSW0VcJVHezoNQsP+TNrjYXoGcrqBZJpry9zJt8PCQjobwmhMGaDHTASo9N" crossorigin="anonymous">
+    }
+    else
+    {
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+              integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    }
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AgriCoop.styles.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <!-- Navigation-->
+    <!-- Navigation-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container px-5">
+            <a asp-controller="Home" asp-action="Index" class="navbar-brand">
+                <img src="~/images/logo.png" height="30" alt="logo">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+                    <li class="nav-item"><a asp-controller="Home" asp-action="Index"
+                                                class="nav-link">@SharedLocalizer["Home"]</a></li>
+
+                        <li class="nav-item"><a asp-controller="Store" asp-action="Index"
+                                                    class="nav-link">@SharedLocalizer["Store"]</a></li>
+
+                            @if (SignInManager.IsSignedIn(User))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownPortfolio" role="button"
+                                       data-bs-toggle="dropdown" aria-expanded="false">@SharedLocalizer["MyAccount"]</a>
+
+                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownPortfolio">
+                                        <a asp-controller="Profile" asp-action="Edit"
+                                           class="dropdown-item">@SharedLocalizer["MyInformation"]</a>
+                                        <li><a asp-controller="Farm" asp-action="Edit"
+                                                   class="dropdown-item">@SharedLocalizer["MyFarm"]</a></li>
+                                            <li><a asp-controller="MyRequests" asp-action="Index"
+                                                       class="dropdown-item">@SharedLocalizer["MyRequests"]</a></li>
+                                                <li>
+
+                                                    <form asp-controller="Account" asp-action="Logout" method="post">
+                                                        @Html.AntiForgeryToken()
+                                                        <button type="submit" class="dropdown-item">@SharedLocalizer["Logout"]</button>
+                                                    </form>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                else
+                                    {
+                                        <li class="nav-item"><a asp-area="Identity" asp-page="/Account/Login"
+                                                                    class="nav-link border rounded-3 mx-3">@SharedLocalizer["Login"]</a></li>
+                                        }
+
+                                        <li class="nav-item">
+                                            <a asp-controller="Cart" asp-action="Index" class="nav-link">
+                                                <i class="bi bi-cart"></i>
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </nav>
+
+                        <main role="main" class="pb-3 flex-shrink-0">
+                            @RenderBody()
+                        </main>
+
+                        <footer class="bg-dark py-4 mt-auto">
+                            <div class="container px-5">
+                                <div class="row align-items-center justify-content-between flex-column flex-sm-row">
+                                    <div class="col-auto">
+                                        <div class="small m-0 text-white">@SharedLocalizer["Copyright"] &copy; سارة المديرس 2026</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <a class="link-light small" asp-controller="Home" asp-action="SetLanguage" asp-route-culture="en-US"
+                                           asp-route-returnUrl="@Context.Request.Path">
+                                            English
+                                        </a>
+                                        <span class="text-white mx-1">&middot;</span>
+                                        <a class="link-light small" asp-controller="Home" asp-action="SetLanguage" asp-route-culture="ar"
+                                           asp-route-returnUrl="@Context.Request.Path">
+                                            العربية
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </footer>
+                        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+                        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+                        <script src="~/js/site.js" asp-append-version="true"></script>
+                        @await RenderSectionAsync("Scripts", required: false)
+                    </body>
+
+                </html>

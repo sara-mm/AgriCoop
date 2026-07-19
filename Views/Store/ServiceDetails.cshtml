@@ -1,0 +1,208 @@
+@using AgriCoop.Models
+@model AgriCoop.Models.Service
+
+@{
+    ViewData["Title"] = "تفاصيل الخدمة";
+}
+
+<section class="service-section">
+
+    <div class="container px-5">
+
+        <!-- Service Details -->
+
+        <div class="row gx-5 align-items-center mb-5">
+
+            <div class="col-lg-6">
+
+                <img src="@(string.IsNullOrEmpty(Model.ImagePath)
+                    ? "https://dummyimage.com/700x500/b5d3b2/6c757d"
+                    : Url.Content("~/Images/" + Model.ImagePath))"
+                     class="img-fluid shadow service-image"
+                     alt="@Model.Name">
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <span class="badge bg-primary fs-6 mb-3">
+                    خدمة
+                </span>
+
+                <h2 class="fw-bold mb-3">
+                    @Model.Name
+                </h2>
+
+                <h4 class="text-primary mb-4">
+                    @(Model.Price == 0 ? "مجانية" : $"{Model.Price} ر.س")
+                </h4>
+
+                <p class="text-muted">
+                    @Model.Description
+                </p>
+
+                <hr>
+
+                <div class="mb-3">
+                    <strong>مدة الجلسة:</strong>
+                    @Model.Duration
+                </div>
+
+                <div class="mb-3">
+                    <strong>نوع الخدمة:</strong>
+                    @Model.ServiceType
+                </div>
+
+                <div class="mb-3">
+                    <strong>الفئة المستهدفة:</strong>
+                    @Model.TargetGroup
+                </div>
+
+                <div>
+                    <strong>الحالة:</strong>
+
+                    <span class="text-success">
+                        @Model.Status
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Booking -->
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+                <div class="card booking-card">
+
+                    <div class="card-body p-5">
+
+                        @if (TempData["SuccessMessage"] != null)
+                        {
+                            <div class="alert alert-success">
+                                @TempData["SuccessMessage"]
+                            </div>
+                        }
+
+                        <form asp-action="BookService" method="post">
+
+                            <input type="hidden"name="ServiceId" value="@Model.Id" />
+
+                            <h3 class="fw-bold mb-4"> حجز موعد </h3>
+
+                            <!-- Date -->
+
+                            <div class="mb-4">
+
+                                <label class="form-label"> 
+                                    اختر التاريخ 
+                                </label>
+
+                                <input type="date" name="BookingDate" class="form-control" required>
+
+                            </div>
+
+                            <!-- Time Slots -->
+
+                            <div class="mb-4">
+
+                                <label class="form-label">
+                                    الأوقات المتاحة
+                                </label>
+
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <input type="radio" class="btn-check" name="BookingTime" id="time1" value="09:00:00" required>
+
+                                    <label class="btn btn-outline-dark slot-btn" for="time1">
+                                        09:00 صباحًا
+                                    </label>
+
+                                    <input type="radio" class="btn-check" name="BookingTime" id="time2" value="10:00:00">
+
+                                    <label class="btn btn-outline-dark slot-btn" for="time2">
+                                        10:00 صباحًا
+                                    </label>
+
+                                    <input type="radio" class="btn-check" name="BookingTime" id="time3" value="11:00:00">
+
+                                    <label class="btn btn-outline-dark slot-btn" for="time3">
+                                        11:00 صباحًا
+                                    </label>
+
+                                    <input type="radio" class="btn-check" name="BookingTime" id="time4" value="13:00:00">
+
+                                    <label class="btn btn-outline-dark slot-btn" for="time4">
+                                        01:00 مساءً
+                                    </label>
+
+                                    <input type="radio" class="btn-check"  name="BookingTime" id="time5" value="14:00:00">
+
+                                    <label class="btn btn-outline-dark slot-btn" for="time5">
+                                        02:00 مساءً
+                                    </label>
+
+                                    <input type="radio" class="btn-check" name="BookingTime" id="time6" value="15:00:00">
+
+                                    <label class="btn btn-outline-dark slot-btn" for="time6">
+                                        03:00 مساءً
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Notes -->
+
+                            <div class="mb-4">
+
+                                <label class="form-label">
+
+                                    ملاحظات إضافية
+
+                                </label>
+
+                                <textarea name="Notes"
+                                          class="form-control"
+                                          rows="4"
+                                          placeholder="اكتب أي تفاصيل أو استفسارات ترغب بإضافتها..."></textarea>
+
+                            </div>
+
+                            <!-- Buttons -->
+
+                            <div class="d-flex gap-3">
+
+                                <button type="submit"
+                                        class="btn btn-dark btn-lg">
+
+                                    تأكيد الحجز
+
+                                </button>
+
+                                <a asp-action="Index"
+                                   class="btn btn-outline-secondary btn-lg">
+
+                                    العودة للمتجر
+
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

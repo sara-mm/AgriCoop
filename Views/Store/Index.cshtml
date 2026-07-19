@@ -1,0 +1,175 @@
+@model AgriCoop.ViewModels.StoreViewModel
+
+@{
+    ViewData["Title"] = "المتجر";
+}
+
+<section class="py-5">
+
+    <div class="container px-5">
+
+        <!-- Title -->
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bolder">المتجر</h2>
+
+            <p class="text-muted">
+                تصفح المنتجات والخدمات التي تقدمها الجمعية.
+            </p>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="row justify-content-center mb-4">
+
+            <div class="col-lg-6">
+
+                <form asp-action="Index" method="get">
+
+                    <div class="input-group">
+
+                        <input type="text" name="searchTerm" value="@ViewBag.CurrentSearch" class="form-control"
+                               placeholder="ابحث عن منتج أو خدمة...">
+
+                        <button class="btn btn-dark" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Categories -->
+
+        <div class="text-center mb-5">
+
+            <a asp-action="Index" asp-route-searchTerm="@ViewBag.CurrentSearch"
+               class="btn @(ViewBag.CurrentType == null ? "btn-dark" : "btn-outline-dark") mx-2">
+                الكل
+            </a>
+
+            <a asp-action="Index" asp-route-type="product" asp-route-searchTerm="@ViewBag.CurrentSearch"
+               class="btn @(ViewBag.CurrentType == "product" ? "btn-dark" : "btn-outline-dark") mx-2">
+                المنتجات
+            </a>
+
+            <a asp-action="Index" asp-route-type="service" asp-route-searchTerm="@ViewBag.CurrentSearch"
+               class="btn @(ViewBag.CurrentType == "service" ? "btn-dark" : "btn-outline-dark") mx-2">
+                الخدمات
+            </a>
+
+        </div>
+
+        <div class="row gx-5">
+
+            <!-- Product Card -->
+
+            @foreach (var product in Model.Products)
+            {
+                <div class="col-lg-4 mb-5">
+
+                    <div class="card h-100 shadow border-0">
+
+                        <img class="card-img-top" style="height: 220px; object-fit: cover;"
+                             src="@(string.IsNullOrEmpty(product.ImagePath) ? "https://dummyimage.com/600x350/ced4da/6c757d" : Url.Content("~/Images/" + product.ImagePath))"
+                             alt="@product.Name">
+
+                        <div class="card-body p-4">
+
+                            <div class="badge bg-success rounded-pill mb-2">
+                                منتج
+                            </div>
+
+                            <h5 class="card-title mb-3">
+                                @product.Name
+                            </h5>
+
+                            <p class="card-text">
+                                @product.Description
+                            </p>
+
+                        </div>
+
+                        <div class="card-footer bg-transparent border-top-0 p-4 pt-0">
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <div class="fw-bold text-success">
+                                    @product.Price ر.س
+                                </div>
+
+                                <a asp-action="ProductDetails" asp-route-id="@product.Id" class="btn btn-dark">
+                                    عرض التفاصيل
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+            <!-- Service Card -->
+
+            @foreach (var service in Model.Services)
+            {
+                <div class="col-lg-4 mb-5">
+
+                    <div class="card h-100 shadow border-0">
+
+                        <img class="card-img-top" style="height: 220px; object-fit: cover;"
+                             src="@(string.IsNullOrEmpty(service.ImagePath) ? "https://dummyimage.com/600x350/b5d3b2/6c757d" : Url.Content("~/Images/" + service.ImagePath))"
+                             alt="@service.Name">
+
+                        <div class="card-body p-4">
+
+                            <div class="badge bg-primary rounded-pill mb-2">
+                                خدمة
+                            </div>
+
+                            <h5 class="card-title mb-3">
+                                @service.Name
+                            </h5>
+
+                            <p class="card-text">
+                                @service.Description
+                            </p>
+
+                        </div>
+
+                        <div class="card-footer bg-transparent border-top-0 p-4 pt-0">
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <div class="fw-bold text-primary">
+                                    @(service.Price == 0 ? "مجانية" : $"{service.Price} ر.س")
+                                </div>
+
+                                <a asp-action="ServiceDetails" asp-route-id="@service.Id" class="btn btn-dark">
+
+                                    طلب الخدمة
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+<data name="Home" xml:space="preserve"><value>الرئيسية</value></data>
+<data name="Store" xml:space="preserve"><value>المتجر</value></data>
+<data name="MyAccount" xml:space="preserve"><value>حسابي</value></data>
+<data name="MyInformation" xml:space="preserve"><value>معلوماتي</value></data>
+<data name="MyFarm" xml:space="preserve"><value>مزرعتي</value></data>
+<data name="MyRequests" xml:space="preserve"><value>طلباتي</value></data>
+<data name="Login" xml:space="preserve"><value>تسجيل الدخول</value></data>
+<data name="Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+<data name="Copyright" xml:space="preserve"><value>الحقوق</value></data>
+<data name="HeroTitle" xml:space="preserve"><value>الجمعية التعاونية الزراعية</value></data>
+<data name="HeroDescription" xml:space="preserve"><value>نعمل على دعم المزارعين من خلال توفير الخدمات الزراعية، وتسهيل الوصول إلى المنتجات، وتعزيز التنمية الزراعية المستدامة.</value></data>
+<data name="LearnMore" xml:space="preserve"><value>اعرف المزيد</value></data>
+<data name="ReadMore" xml:space="preserve"><value>قراءة المزيد</value></data>
+
+<data name="AboutAssociation" xml:space="preserve"><value>عن الجمعية</value></data>
+
+<data name="WhoWeAre" xml:space="preserve"><value>من نحن</value></data>
+<data name="WhoWeAreDescription" xml:space="preserve"><value>تسعى الجمعية التعاونية الزراعية إلى دعم المزارعين وتعزيز التنمية الزراعية من خلال تقديم خدمات ومبادرات تسهم في تطوير القطاع الزراعي.</value></data>
+
+<data name="OurVision" xml:space="preserve"><value>رؤيتنا</value></data>
+<data name="OurVisionDescription" xml:space="preserve"><value>أن نكون جمعية رائدة في دعم القطاع الزراعي من خلال تقديم خدمات مبتكرة، وتعزيز التعاون بين المزارعين، والاستفادة من الحلول الرقمية لتطوير العمل الزراعي.</value></data>
+
+<data name="OurMission" xml:space="preserve"><value>رسالتنا</value></data>
+<data name="OurMissionDescription" xml:space="preserve"><value>توفير خدمات زراعية عالية الجودة، وتسهيل التواصل مع المزارعين، ونشر المعرفة، ودعم المبادرات التي تسهم في رفع كفاءة الإنتاج وتحقيق الاستدامة.</value></data>
+
+<data name="OurGoals" xml:space="preserve"><value>أهدافنا</value></data>
+<data name="OurGoalsDescription" xml:space="preserve"><value>تهدف الجمعية إلى تعزيز التواصل بين الجمعية والمزارعين، ودعم المزارعين بالمعلومات والإرشادات الزراعية، والمساهمة في تنمية القطاع الزراعي وخدمة المجتمع.</value></data>
+
+<data name="SuccessPartners" xml:space="preserve"><value>شركاء النجاح</value></data>
+</root>

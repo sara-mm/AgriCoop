@@ -1,0 +1,76 @@
+﻿@{
+ViewData["Title"] = "الجمعية التعاونية الزراعية";
+}
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+    <!-- Header-->
+    <header class="bg-dark py-5">
+        <div class="container px-5">
+            <div class="row gx-5 align-items-center justify-content-center">
+                <div class="col-lg-8 col-xl-7 col-xxl-6">
+                    <div class="my-5 text-center text-xl-start">
+                        <h1 class="display-5 fw-bolder text-white mb-2">@SharedLocalizer["HeroTitle"]</h1>
+                        <p class="lead fw-normal text-white-50 mb-4">@SharedLocalizer["HeroDescription"]</p>
+                        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
+                            <a class="btn btn-outline-light btn-lg px-4" href="#about">@SharedLocalizer["ReadMore"]</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-5 col-xxl-6 d-none d-xl-block text-center"><img class="img-fluid rounded-3 my-5"
+                        src="~/images/hero.jpg" alt="مزرعة" /></div>
+            </div>
+        </div>
+    </header>
+    <!-- About section-->
+    <section class="py-5" id="about">
+        <div class="container px-5 my-5">
+            <div class="row gx-5">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h2 class="fw-bolder mb-0">@SharedLocalizer["AboutAssociation"]</h2>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row gx-5 row-cols-1 row-cols-md-2">
+                        <div class="col mb-5 h-100">
+                            <h2 class="h5 bg-secondary bg-gradient text-white rounded-3 p-1">
+                                @SharedLocalizer["WhoWeAre"]</h2>
+                            <p class="mb-0">@SharedLocalizer["WhoWeAreDescription"]</p>
+                        </div>
+                        <div class="col mb-5 h-100">
+                            <h2 class="h5 bg-secondary bg-gradient text-white rounded-3 p-1">
+                                @SharedLocalizer["OurVision"]</h2>
+                            <p class="mb-0">@SharedLocalizer["OurVisionDescription"]</p>
+                        </div>
+                        <div class="col mb-5 mb-md-0 h-100">
+                            <h2 class="h5 bg-secondary bg-gradient text-white rounded-3 p-1">
+                                @SharedLocalizer["OurMission"]</h2>
+                            <p class="mb-0">@SharedLocalizer["OurMissionDescription"]</p>
+                        </div>
+                        <div class="col h-100">
+                            <h2 class="h5 bg-secondary bg-gradient text-white rounded-3 p-1">
+                                @SharedLocalizer["OurGoals"]</h2>
+                            <p class="mb-0">@SharedLocalizer["OurGoalsDescription"]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- partner section-->
+    <div class="py-5 bg-light">
+        <div class="container px-5 my-5">
+            <div class="row gx-5 justify-content-center">
+                <div class="col-lg-10 col-xl-7">
+                    <div class="text-center">
+                        <div class="fs-4 mb-4 fst-italic">@SharedLocalizer["SuccessPartners"]</div>
+                        <div class="d-flex align-items-center justify-content-center gap-3">
+                            <img src="~/images/partner1.png" width="120px" alt="partner">
+                            <span class="mx-3"></span>
+                            <img src="~/images/partner2.png" width="120px" alt="partner">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
